@@ -1179,7 +1179,10 @@ select {
   appearance: none;
   background-image: none;
   color-scheme: dark;
-  padding-right: 40px;
+  height: auto;
+  min-height: 44px;
+  padding: 11px 40px 11px 14px;
+  line-height: 1.4;
   cursor: pointer;
 }
 
@@ -1574,6 +1577,14 @@ select {
 }
 
 @media (max-width: 680px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .header-inner {
+    height: 64px;
+  }
+
   .nav-desktop {
     display: none;
   }
@@ -1582,70 +1593,351 @@ select {
     display: inline-flex;
   }
 
+  /* Hero: compact above-the-fold hierarchy with 2+1 stat bento */
   .hero {
-    padding: 124px 0 64px;
+    padding: 96px 0 52px;
+  }
+
+  .hero-kicker {
+    margin-bottom: 16px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
   }
 
   .hero-title {
-    font-size: clamp(2.15rem, 10vw, 2.85rem);
+    font-size: clamp(2.15rem, 9.4vw, 2.75rem);
+    line-height: 1.08;
+  }
+
+  .hero-subtitle {
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    line-height: 1.58;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-top: 26px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 0.8125rem;
   }
 
   .stats-grid {
-    grid-template-columns: 1fr;
-    margin-top: 56px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 34px;
   }
 
+  .stat-card {
+    padding: 20px 14px;
+    gap: 5px;
+    border-radius: var(--radius-md);
+  }
+
+  .stat-card:last-child {
+    grid-column: 1 / -1;
+    padding: 18px 16px;
+  }
+
+  .stat-value {
+    font-size: 1.625rem;
+  }
+
+  .stat-value-platforms {
+    font-size: 1.0625rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  /* Shared section rhythm */
   .section {
-    padding: 84px 0;
+    padding: 64px 0;
+  }
+
+  .section-kicker {
+    margin-bottom: 10px;
+    font-size: 0.6875rem;
+  }
+
+  .section-title {
+    margin-bottom: 24px;
+    font-size: clamp(1.75rem, 7.6vw, 2.15rem);
+  }
+
+  /* Selected Creatives: single-row filter rail + crisp 2-column gallery */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 2px;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 0.75rem;
   }
 
   .creatives-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .process-grid {
-    grid-template-columns: 1fr;
+  .creative-card {
+    padding: 8px;
+    border-radius: var(--radius-md);
+  }
+
+  .creative-media {
+    border-radius: 10px;
+  }
+
+  .subtle-play-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .creative-meta {
+    padding: 10px 4px 2px;
+  }
+
+  .creative-title {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .creative-tag {
+    margin-top: 3px;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+
+  /* What I Build: spacious cards, true 9:16 video beside specs, swipeable 3-step Amazon showcase */
+  .services-stack {
+    gap: 18px;
+  }
+
+  .service-card,
+  .service-card-reverse,
+  .service-card-amazon {
+    padding: 24px 20px;
+    gap: 22px;
+    border-radius: var(--radius-md);
+  }
+
+  .service-heading {
+    margin-bottom: 10px;
+    font-size: 1.1875rem;
+  }
+
+  .service-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .static-ad-showcase {
+    max-width: 100%;
   }
 
   .service-visual-video {
-    grid-template-columns: 1fr;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 16px;
+    align-items: center;
   }
 
   .video-frame-preview {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 9 / 14;
+  }
+
+  .video-spec-column {
+    gap: 12px;
+  }
+
+  .spec-item {
+    padding-bottom: 10px;
+  }
+
+  .spec-value {
+    font-size: 0.9375rem;
   }
 
   .amazon-pillars {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+    padding-bottom: 2px;
+  }
+
+  .amazon-pillars::-webkit-scrollbar {
+    display: none;
+  }
+
+  .amazon-pillar {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+    padding: 8px;
+  }
+
+  /* Process */
+  .process-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .process-card {
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .process-title {
+    margin-bottom: 8px;
+    font-size: 1.0625rem;
+  }
+
+  .process-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* Platforms & Stack: balanced wrapping pills */
+  .stack-panels {
+    gap: 14px;
+  }
+
+  .stack-panel {
+    padding: 22px 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .stack-panel-label {
+    margin-bottom: 14px;
+  }
+
+  .stack-pills {
+    gap: 8px;
+  }
+
+  .stack-pill {
+    padding: 8px 13px;
+    gap: 8px;
+    font-size: 0.8125rem;
+  }
+
+  .pill-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Testimonials */
+  .testimonials-grid {
+    gap: 14px;
+  }
+
+  .testimonial-card {
+    padding: 24px 20px;
+    gap: 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .testimonial-quote {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  /* Contact & Footer */
+  .section-contact {
+    padding-bottom: 72px;
+  }
+
+  .contact-grid {
+    gap: 28px;
+  }
+
+  .contact-desc {
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+  }
+
+  .contact-form-card {
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .site-footer {
+    padding: 36px 0 44px;
+  }
+
+  /* Mobile Modal */
+  .modal-backdrop {
+    padding: 16px;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .modal-dialog {
+    padding: 20px;
+    margin: auto 0;
   }
 
   .modal-body {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .modal-preview {
-    width: min(300px, 100%);
+    width: min(280px, 100%);
     aspect-ratio: 1 / 1;
     height: auto;
     margin: 0 auto;
   }
 
   .modal-preview.modal-preview-portrait {
-    width: min(280px, 100%);
+    width: min(260px, 100%);
     aspect-ratio: 4 / 5;
     height: auto;
     margin: 0 auto;
   }
 
   .modal-preview.modal-preview-vertical {
-    width: min(240px, 100%);
+    width: min(220px, 100%);
     aspect-ratio: 9 / 16;
     height: auto;
     margin: 0 auto;
   }
 
-  .contact-form-card {
-    padding: 24px 20px;
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-desc {
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+  }
+
+  .modal-specs {
+    gap: 8px;
+    margin-bottom: 18px;
   }
 }
 
