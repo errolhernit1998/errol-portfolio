@@ -1,0 +1,9 @@
+{
+  "name": "errol-hernit-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Errol Hernit — Performance Ad Designer & Video Editor Portfolio",
+  "scripts": {
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1"
+  }
+}

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Errol Hernit — Performance Ad Designer &amp; Video Editor</title>
+  <meta name="description" content="Ad creatives built to win the feed. Static ad design, video ad editing, creative strategy, and Amazon A+ visuals by Errol Hernit." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-eh.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Errol Hernit — Home">
+        <svg class="brand-logo-svg" viewBox="5 13 41 24" fill="none" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="5" y="13" width="26" height="5" />
+            <rect x="9" y="18" width="22" height="1" />
+            <rect x="9" y="18" width="6" height="14" />
+            <rect x="15" y="22" width="4" height="6" />
+            <rect x="25" y="18" width="6" height="5" />
+            <rect x="25" y="27" width="6" height="5" />
+            <rect x="9" y="31" width="22" height="1" />
+            <rect x="5" y="32" width="26" height="5" />
+            <rect x="31" y="23" width="11" height="4" />
+            <rect x="36" y="19" width="6" height="12" />
+            <rect x="36" y="19" width="10" height="3" />
+            <rect x="36" y="28" width="10" height="3" />
+          </g>
+        </svg>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Start a Project</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#work" class="mobile-nav-link">Work</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#process" class="mobile-nav-link">Process</a>
+        <a href="#contact" class="btn btn-primary mobile-nav-cta">Start a Project</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker">PERFORMANCE AD DESIGNER &middot; VIDEO EDITOR</p>
+        <h1 class="hero-title">Ad Creatives Built<br />to Win the Feed.</h1>
+        <p class="hero-subtitle">
+          I partner with e-commerce brands to turn raw footage and product specs into high-converting Meta statics, UGC video ads, and Amazon visuals.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">View Selected Work</a>
+          <a href="#contact" class="btn btn-secondary">Book/Contact</a>
+        </div>
+
+        <div class="stats-grid" id="statsGrid" aria-label="Key metrics">
+          <div class="stat-card">
+            <span class="stat-value" data-count-to="5" data-count-suffix="+" data-count-duration="950">5+</span>
+            <span class="stat-label">Years of Experience</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" data-count-to="500" data-count-suffix="+" data-count-duration="1400">500+</span>
+            <span class="stat-label">Ad Creatives Delivered</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value stat-value-platforms" data-platform-sequence aria-label="Meta, TikTok, Amazon">
+              <span class="platform-token">Meta</span>
+              <span class="platform-sep" aria-hidden="true">&middot;</span>
+              <span class="platform-token">TikTok</span>
+              <span class="platform-sep" aria-hidden="true">&middot;</span>
+              <span class="platform-token">Amazon</span>
+            </span>
+            <span class="stat-label">Multi-Platform Focus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Creatives -->
+    <section class="section" id="work">
+      <div class="container">
+        <p class="section-kicker">PORTFOLIO</p>
+        <h2 class="section-title">Selected Creatives.</h2>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter creatives by category">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="video">Video Ads (9:16)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="static">Static Ads</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="amazon">Amazon Assets</button>
+        </div>
+
+        <div class="creatives-grid" id="creativesGrid">
+          <!-- Card 1: Video Ad 1 -->
+          <article class="creative-card" data-category="video" data-id="ugc-hook-reel" tabindex="0" role="button" aria-label="Play UGC Retention Edit video ad">
+            <div class="creative-media creative-media-video-thumb">
+              <img src="assets/video-thumb-1.jpg" alt="UGC Retention Edit — jeweler crafting ring on mandrel" loading="lazy" />
+              <div class="video-thumb-scrim" aria-hidden="true"></div>
+              <span class="subtle-play-btn" aria-hidden="true">
+                <svg width="13" height="15" viewBox="0 0 14 16" fill="none">
+                  <path d="M2 1.8L12.6 8L2 14.2V1.8Z" fill="currentColor" />
+                </svg>
+              </span>
+            </div>
+            <div class="creative-meta">
+              <h3 class="creative-title">UGC Retention Edit</h3>
+              <p class="creative-tag">Video Ad &middot; 9:16 &middot; Hook &amp; Pacing</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Video Ad 2 -->
+          <article class="creative-card" data-category="video" data-id="product-demo-cut" tabindex="0" role="button" aria-label="Play Founder Promo Edit video ad">
+            <div class="creative-media creative-media-video-thumb creative-media-video-soft">
+              <img src="assets/video-thumb-2.jpg" alt="Founder Promo Edit — talking-head business promo reel" loading="lazy" />
+              <div class="video-thumb-scrim" aria-hidden="true"></div>
+              <span class="subtle-play-btn" aria-hidden="true">
+                <svg width="13" height="15" viewBox="0 0 14 16" fill="none">
+                  <path d="M2 1.8L12.6 8L2 14.2V1.8Z" fill="currentColor" />
+                </svg>
+              </span>
+            </div>
+            <div class="creative-meta">
+              <h3 class="creative-title">Founder Promo Edit</h3>
+              <p class="creative-tag">Video Ad &middot; 9:16 &middot; Motion &amp; SFX</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Amazon Listing Visual -->
+          <article class="creative-card" data-category="amazon" data-id="amazon-infographic" tabindex="0" role="button" aria-label="Inspect VILA Flower Biscuit Amazon Listing Stack">
+            <div class="creative-media creative-media-cream">
+              <img src="assets/creative-amazon-vila.jpg" alt="VILA Flower Biscuit Amazon infographic — Five-Plant Blend, One Floral Biscuit" loading="lazy" />
+            </div>
+            <div class="creative-meta">
+              <h3 class="creative-title">VILA Flower Biscuit</h3>
+              <p class="creative-tag">Amazon &middot; Listing Stack</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Amazon A+ Story -->
+          <article class="creative-card" data-category="amazon" data-id="amazon-aplus" tabindex="0" role="button" aria-label="Inspect Topped Timothy Hay Bites Amazon Listing">
+            <div class="creative-media">
+              <img src="assets/creative-amazon-hay-bites.jpg" alt="Topped Timothy Hay Bites Amazon infographic — Same Old Treat Routine? Add Variety with Topped Timothy Hay Bites" loading="lazy" />
+            </div>
+            <div class="creative-meta">
+              <h3 class="creative-title">Topped Timothy Hay Bites</h3>
+              <p class="creative-tag">Amazon &middot; A+ Content</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Revetix SUPER Instagram Static Ad -->
+          <article class="creative-card" data-category="static" data-id="revetix-super" tabindex="0" role="button" aria-label="Inspect Revetix SUPER Instagram Static Ad">
+            <div class="creative-media creative-media-revetix">
+              <img src="assets/creative-revetix-super.jpg" alt="Revetix SUPER Longevity Capsules Instagram static ad featuring verified customer review and amber supplement bottles" loading="lazy" />
+            </div>
+            <div class="creative-meta">
+              <h3 class="creative-title">Revetix &mdash; SUPER&trade;</h3>
+              <p class="creative-tag">Static Ad &middot; Instagram &middot; ~80 Ads</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Matcha Meta Static Ad Redesign -->
+          <article class="creative-card" data-category="static" data-id="matcha-redesign" tabindex="0" role="button" aria-label="Inspect Matcha Meta Static Ad Redesign">
+            <div class="creative-media creative-media-matcha">
+              <img src="assets/creative-matcha-redesign.jpg" alt="Matcha, Made Simple — Whisk. Pour. Sip. Meta static ad redesign featuring matcha pouring over iced milk" loading="lazy" />
+            </div>
+            <div class="creative-meta">
+              <h3 class="creative-title">Matcha, Made Simple</h3>
+              <p class="creative-tag">Static Ad Redesign &middot; Meta</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Build -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="section-kicker">SERVICES</p>
+        <h2 class="section-title">What I Build.</h2>
+
+        <div class="services-stack">
+          <!-- Service 01: Static Ad Design -->
+          <article class="service-card">
+            <div class="service-copy">
+              <h3 class="service-heading">01 / Static Ad Design</h3>
+              <p class="service-desc">
+                Conversion-focused static ads engineered to stop thumbs and communicate value in under two seconds. Designed with crisp visual hierarchy, sharp copy hooks, and proven paid-social layouts built to scale on Meta and Instagram feeds.
+              </p>
+            </div>
+            <div class="service-visual service-visual-static">
+              <div class="static-ad-showcase" data-service-preview="service-static-holiday" tabindex="0" role="button" aria-label="Inspect Holiday Jewelry Static Ad Design">
+                <img src="assets/service-static-ad.jpg" alt="A Holiday Gift Mom Will Truly Love To Wear — 20% Off gold ring static ad design" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 02: Video Ad Editing -->
+          <article class="service-card service-card-reverse">
+            <div class="service-visual service-visual-video">
+              <div class="video-frame-preview" data-preview-video="true" role="button" tabindex="0" aria-label="Play 9:16 Video Ad Editing Preview">
+                <img src="assets/video-thumb-1.jpg" alt="9:16 video ad editing preview thumbnail" loading="lazy" />
+                <div class="video-thumb-scrim" aria-hidden="true"></div>
+                <span class="subtle-play-btn" aria-hidden="true">
+                  <svg width="13" height="15" viewBox="0 0 14 16" fill="none">
+                    <path d="M2 1.8L12.6 8L2 14.2V1.8Z" fill="currentColor" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="video-spec-column">
+                <p class="spec-eyebrow">VIDEO DELIVERABLES</p>
+                <div class="spec-item">
+                  <span class="spec-label">Aspect Ratios</span>
+                  <span class="spec-value">9:16 &middot; 4:5 &middot; 1:1</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Hook Variations</span>
+                  <span class="spec-value">3&ndash;5 Per Concept</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Turnaround</span>
+                  <span class="spec-value">48&ndash;72 Hours</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-copy">
+              <h3 class="service-heading">02 / Video Ad Editing</h3>
+              <p class="service-desc">
+                Retention-first video editing that turns raw UGC, product shots, and founder clips into high-converting performance ads. Every edit includes punchy 3-second visual hooks, kinetic captions, clean sound design, and modular hook swaps for rapid split testing.
+              </p>
+            </div>
+          </article>
+
+          <!-- Service 03: Amazon Listing & A+ Visuals -->
+          <article class="service-card service-card-amazon">
+            <div class="service-copy">
+              <h3 class="service-heading">03 / Amazon Listing &amp; A+ Visuals</h3>
+              <p class="service-desc">
+                Click-worthy Amazon main images, scannable benefit infographics, and cohesive A+ Content modules crafted to outperform category competitors on search pages and lift listing conversion rate.
+              </p>
+            </div>
+
+            <div class="service-visual service-visual-amazon">
+              <div class="amazon-pillars">
+                <figure class="amazon-pillar" data-amazon-preview="service-amazon-feature" tabindex="0" role="button" aria-label="View Feature Photo infographic">
+                  <div class="pillar-thumb">
+                    <img src="assets/service-amazon-feature.jpg" alt="Grow a Thriving Aquarium — Aquarium Plant Root Fertilizer feature infographic" loading="lazy" />
+                  </div>
+                  <figcaption class="pillar-caption">
+                    <span class="pillar-index">01 / FEATURE</span>
+                    <span class="pillar-title">Feature Photo</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="amazon-pillar" data-amazon-preview="service-amazon-painpoint" tabindex="0" role="button" aria-label="View Pain Point Photo infographic">
+                  <div class="pillar-thumb">
+                    <img src="assets/service-amazon-painpoint.jpg" alt="Rooted Plants Struggling? Deliver Nutrients Directly to the Root Zone pain point infographic" loading="lazy" />
+                  </div>
+                  <figcaption class="pillar-caption">
+                    <span class="pillar-index">02 / PAIN POINT</span>
+                    <span class="pillar-title">Pain Point Photo</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="amazon-pillar" data-amazon-preview="service-amazon-value" tabindex="0" role="button" aria-label="View Convey Value Photo infographic">
+                  <div class="pillar-thumb">
+                    <img src="assets/service-amazon-value.jpg" alt="One Fertilizer, Multiple Rooted Plants convey value infographic" loading="lazy" />
+                  </div>
+                  <figcaption class="pillar-caption">
+                    <span class="pillar-index">03 / VALUE</span>
+                    <span class="pillar-title">Convey Value Photo</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- From Brief to Launch -->
+    <section class="section" id="process">
+      <div class="container">
+        <p class="section-kicker">PROCESS</p>
+        <h2 class="section-title">From Brief to Launch.</h2>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <h3 class="process-title">01 &mdash; Brief</h3>
+            <p class="process-desc">
+              Share your product, brand guidelines, target audience, and campaign goals. We align on angles, formats, and key deliverables before touching a canvas.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <h3 class="process-title">02 &mdash; Direction</h3>
+            <p class="process-desc">
+              I audit your category and competitor ads, define scroll-stopping visual hooks, and map out static layouts or video pacing scripts built around clear buying triggers.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <h3 class="process-title">03 &mdash; Design &amp; Edit</h3>
+            <p class="process-desc">
+              Static creatives are crafted in Figma and Photoshop while video ads are cut, captioned, and motion-polished with modular hook variations ready for paid testing.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <h3 class="process-title">04 &mdash; Review &amp; Deliver</h3>
+            <p class="process-desc">
+              You review neatly organized drafts, request rapid tweaks, and receive final export packs sized for every placement so your media buyer can launch immediately.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms & Stack -->
+    <section class="section" id="stack">
+      <div class="container">
+        <p class="section-kicker">CHANNELS &amp; TOOLS</p>
+        <h2 class="section-title">Platforms &amp; Stack.</h2>
+
+        <div class="stack-panels">
+          <div class="stack-panel">
+            <p class="stack-panel-label">PLATFORMS</p>
+            <div class="stack-pills">
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-meta.png" alt="" aria-hidden="true" width="18" height="18" />
+                Meta (FB &amp; IG)
+              </span>
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-tiktok.png" alt="" aria-hidden="true" width="18" height="18" />
+                TikTok
+              </span>
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-amazon.png" alt="" aria-hidden="true" width="18" height="18" />
+                Amazon Marketplace
+              </span>
+            </div>
+          </div>
+
+          <div class="stack-panel">
+            <p class="stack-panel-label">CREATIVE STACK</p>
+            <div class="stack-pills">
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-figma.png" alt="" aria-hidden="true" width="18" height="18" />
+                Figma
+              </span>
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-photoshop.png" alt="" aria-hidden="true" width="18" height="18" />
+                Adobe Photoshop
+              </span>
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-capcut.png" alt="" aria-hidden="true" width="18" height="18" />
+                CapCut
+              </span>
+              <span class="stack-pill">
+                <img class="pill-icon" src="assets/icons/icon-premiere.png" alt="" aria-hidden="true" width="18" height="18" />
+                Adobe Premiere Pro
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted by Brand Teams -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <p class="section-kicker">TESTIMONIALS</p>
+        <h2 class="section-title">Trusted by Brand Teams.</h2>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <p class="testimonial-quote">
+              &ldquo;A versatile designer who consistently exceeds expectations and handles high-pressure environments with ease. Hired for his clear potential, Errol combines a passion for design with a proven ability to manage complex workloads effectively.&rdquo;
+            </p>
+            <div class="testimonial-author">
+              <cite class="author-name">Jerick F.</cite>
+              <span class="author-role">Resident Manager</span>
+            </div>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p class="testimonial-quote">
+              &ldquo;Errol Hernit was able to meet our standards and amazes me with his clean and professional outputs. He is open to feedback and shows strong improvement based on my reviews. He also was able to adapt to the company&rsquo;s workflow, making collaboration easy and efficient. Giving me the confidence to trust him in his work.&rdquo;
+            </p>
+            <div class="testimonial-author">
+              <cite class="author-name">Donna T.</cite>
+              <span class="author-role">Art Director</span>
+            </div>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p class="testimonial-quote">
+              &ldquo;I am thrilled to have Errol on board! He has quickly mastered our workflow, demonstrating a proactive attitude in every project right from the start. His creativity shines through in the suggestions he brings to the table, enhancing the quality of our work. He is a valuable addition to the team.&rdquo;
+            </p>
+            <div class="testimonial-author">
+              <cite class="author-name">Akanshka M.</cite>
+              <span class="author-role">Brand Manager</span>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-kicker">GET IN TOUCH</p>
+          <h2 class="section-title contact-title">Ready to scale your<br />creative output?</h2>
+          <p class="contact-availability">Available for freelance sprints &amp; monthly retainers.</p>
+          <p class="contact-desc">
+            Tell me about your brand, your target ad platforms, and the creatives you need built. I review every brief personally and respond within 24 hours.
+          </p>
+
+          <a href="mailto:errol.fuentes25@gmail.com" class="contact-email">errol.fuentes25@gmail.com</a>
+          <div class="copy-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" data-email="errol.fuentes25@gmail.com">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contactForm" class="contact-form" action="https://formsubmit.co/errol.fuentes25@gmail.com" method="POST" novalidate>
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="form-field">
+              <label for="nameInput" class="form-label">Name</label>
+              <input type="text" id="nameInput" name="name" class="form-input" placeholder="Your name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="emailInput" class="form-label">Work Email</label>
+              <input type="email" id="emailInput" name="email" class="form-input" placeholder="you@brand.com" required />
+            </div>
+
+            <div class="form-field">
+              <label for="brandInput" class="form-label">Brand / Website</label>
+              <input type="text" id="brandInput" name="brand" class="form-input" placeholder="yourbrand.com" />
+            </div>
+
+            <div class="form-field">
+              <label for="serviceSelect" class="form-label">What do you need?</label>
+              <div class="select-wrap">
+                <select id="serviceSelect" name="service" class="form-input form-select">
+                  <option value="Static Ads">Static Ads</option>
+                  <option value="Video Ad Editing">Video Ad Editing</option>
+                  <option value="Amazon Listing & A+ Visuals">Amazon Listing &amp; A+ Visuals</option>
+                  <option value="Monthly Creative Retainer">Monthly Creative Retainer</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Send Inquiry</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-name">Errol Hernit</p>
+      <p class="footer-role">Performance Ad Designer &amp; Video Editor</p>
+      <p class="footer-copy">&copy; 2026 Errol Hernit. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Creative Detail Modal -->
+  <div class="modal-backdrop" id="creativeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close creative preview">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="modal-body">
+        <div class="modal-preview" id="modalPreview"></div>
+        <div class="modal-details">
+          <p class="section-kicker" id="modalCategory"></p>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-desc" id="modalDesc"></p>
+          <dl class="modal-specs" id="modalSpecs"></dl>
+          <div class="modal-actions">
+            <a href="#" class="btn btn-primary btn-sm" id="modalExternalLink" target="_blank" rel="noopener noreferrer" hidden>
+              <span id="modalExternalLabel">Visit Amazon Listing</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M4 10L10 4M10 4H5.25M10 4V8.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-primary btn-sm" id="modalCta">Request Similar Creative</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://player.vimeo.com/api/player.js" defer></script>
+  <script src="script.js"></script>
+</body>
+</html>
