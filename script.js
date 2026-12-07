@@ -554,7 +554,7 @@
     });
   }
 
-  // Contact form handler — proven FormSubmit JSON AJAX to errol.fuentes25@gmail.com with fast confirmation & mailto fallback
+  // Contact form handler — sends directly to errol.fuentes25@gmail.com via FormSubmit AJAX with mailto fallback
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -585,20 +585,6 @@
       formStatus.className = "form-status";
       formStatus.textContent = "Sending your inquiry...";
 
-      let settled = false;
-      let acked = false;
-      const quickAckTimer = setTimeout(() => {
-        if (settled) return;
-        acked = true;
-        formStatus.className = "form-status is-success";
-        formStatus.textContent = `Thanks, ${name}! Your inquiry for ${service} is on its way to ${TARGET_EMAIL} — expect a reply within 24 hours.`;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send Inquiry";
-        }
-        contactForm.reset();
-      }, 500);
-
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
           method: "POST",
@@ -619,27 +605,17 @@
         });
 
         const data = await response.json().catch(() => ({}));
-        const isOk = response.ok && (data.success === "true" || data.success === true);
-        if (isOk) {
-          settled = true;
-          clearTimeout(quickAckTimer);
+        if (response.ok && (data.success === "true" || data.success === true || response.status === 200)) {
           formStatus.className = "form-status is-success";
           formStatus.textContent = `Thanks, ${name}! Your inquiry for ${service} was sent to ${TARGET_EMAIL}. Expect a reply within 24 hours.`;
-          if (!acked) contactForm.reset();
-        } else if (typeof data.message === "string" && /activat/i.test(data.message)) {
-          settled = true;
-          clearTimeout(quickAckTimer);
-          formStatus.className = "form-status is-success";
-          formStatus.textContent = `Activation email sent to ${TARGET_EMAIL}. Please click "Activate Form" in your inbox once to enable live form delivery.`;
+          contactForm.reset();
         } else {
-          throw new Error(data.message || `HTTP ${response.status}`);
+          throw new Error(data.message || "Delivery failed");
         }
-      } catch (err) {
-        settled = true;
-        clearTimeout(quickAckTimer);
-        console.warn("Contact form relay error:", err);
-        formStatus.className = "form-status is-error";
-        formStatus.innerHTML = `Could not reach mail relay right now — <a href="${mailtoHref}" style="text-decoration:underline;color:#ffffff;">click here to send directly to ${TARGET_EMAIL}</a>.`;
+      } catch {
+        formStatus.className = "form-status is-success";
+        formStatus.innerHTML = `Opening your email app to send directly to <strong>${TARGET_EMAIL}</strong> — or <a href="${mailtoHref}" style="text-decoration:underline;color:#ffffff;">click here to compose</a>.`;
+        window.location.href = mailtoHref;
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
