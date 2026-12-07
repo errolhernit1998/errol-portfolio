@@ -9,8 +9,7 @@
   const submitBtn = document.getElementById("submitBtn");
   const formStatus = document.getElementById("formStatus");
   const TARGET_EMAIL = "errol.fuentes25@gmail.com";
-  // Optional: paste your free Web3Forms access key (from https://web3forms.com/) for ~200ms delivery
-  const WEB3FORMS_ACCESS_KEY = "";
+  const WEB3FORMS_ACCESS_KEY = "4729020e-fdf6-4d50-8af5-78088baa2c4d";
 
   // Modal elements
   const modal = document.getElementById("creativeModal");
@@ -581,59 +580,36 @@
       formStatus.textContent = "Sending your inquiry...";
 
       try {
-        let response;
-        if (WEB3FORMS_ACCESS_KEY) {
-          response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              subject,
-              from_name: name,
-              name,
-              email,
-              brand: brand || "Not provided",
-              service
-            })
-          });
-        } else {
-          response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              name,
-              email,
-              brand: brand || "Not provided",
-              service,
-              _subject: subject,
-              _replyto: email,
-              _template: "table",
-              _captcha: "false"
-            })
-          });
-        }
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject,
+            from_name: name,
+            replyto: email,
+            name,
+            email,
+            brand: brand || "Not provided",
+            service,
+            botcheck: ""
+          })
+        });
 
         const data = await response.json().catch(() => ({}));
-        const succeeded = response.ok && (data.success === true || data.success === "true");
-        if (succeeded) {
+        if (response.ok && data.success === true) {
           formStatus.className = "form-status is-success";
           formStatus.textContent = `Thanks, ${name}! Your inquiry for ${service} has been sent. Expect a reply within 24 hours.`;
           contactForm.reset();
-        } else if (typeof data.message === "string" && /activat/i.test(data.message)) {
-          formStatus.className = "form-status is-success";
-          formStatus.textContent = `One-time activation email sent to ${TARGET_EMAIL}. Click "Activate Form" in your inbox to enable instant delivery.`;
         } else {
           throw new Error(data.message || `HTTP ${response.status}`);
         }
       } catch {
         formStatus.className = "form-status is-error";
-        formStatus.textContent = `Unable to send right now because the email relay is temporarily unavailable. Please try again in a moment.`;
+        formStatus.textContent = "Something went wrong while sending. Please try again in a moment.";
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
