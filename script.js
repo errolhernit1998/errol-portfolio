@@ -554,7 +554,7 @@
     });
   }
 
-  // Contact form handler — fast preflight-free FormData POST to errol.fuentes25@gmail.com with instant feedback & mailto fallback
+  // Contact form handler — proven FormSubmit JSON AJAX to errol.fuentes25@gmail.com with fast confirmation & mailto fallback
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -578,17 +578,6 @@
       ].join("\n");
       const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
 
-      // Use FormData (simple CORS request: skips extra OPTIONS preflight round-trip)
-      const payload = new FormData();
-      payload.append("name", name);
-      payload.append("email", email);
-      payload.append("brand", brand || "Not provided");
-      payload.append("service", service);
-      payload.append("_subject", subject);
-      payload.append("_replyto", email);
-      payload.append("_template", "table");
-      payload.append("_captcha", "false");
-
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
@@ -608,37 +597,50 @@
           submitBtn.textContent = "Send Inquiry";
         }
         contactForm.reset();
-      }, 650);
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000);
+      }, 500);
 
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
           method: "POST",
-          headers: { Accept: "application/json" },
-          body: payload,
-          keepalive: true,
-          signal: controller.signal
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            brand: brand || "Not provided",
+            service,
+            _subject: subject,
+            _replyto: email,
+            _template: "table",
+            _captcha: "false"
+          })
         });
 
         const data = await response.json().catch(() => ({}));
-        if (response.ok && (data.success === "true" || data.success === true || response.status === 200)) {
+        const isOk = response.ok && (data.success === "true" || data.success === true);
+        if (isOk) {
           settled = true;
           clearTimeout(quickAckTimer);
           formStatus.className = "form-status is-success";
           formStatus.textContent = `Thanks, ${name}! Your inquiry for ${service} was sent to ${TARGET_EMAIL}. Expect a reply within 24 hours.`;
           if (!acked) contactForm.reset();
+        } else if (typeof data.message === "string" && /activat/i.test(data.message)) {
+          settled = true;
+          clearTimeout(quickAckTimer);
+          formStatus.className = "form-status is-success";
+          formStatus.textContent = `Activation email sent to ${TARGET_EMAIL}. Please click "Activate Form" in your inbox once to enable live form delivery.`;
         } else {
-          throw new Error(data.message || "Delivery failed");
+          throw new Error(data.message || `HTTP ${response.status}`);
         }
-      } catch {
+      } catch (err) {
         settled = true;
         clearTimeout(quickAckTimer);
+        console.warn("Contact form relay error:", err);
         formStatus.className = "form-status is-error";
         formStatus.innerHTML = `Could not reach mail relay right now — <a href="${mailtoHref}" style="text-decoration:underline;color:#ffffff;">click here to send directly to ${TARGET_EMAIL}</a>.`;
       } finally {
-        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = "Send Inquiry";
