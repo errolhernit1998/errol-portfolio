@@ -9,6 +9,8 @@
   const submitBtn = document.getElementById("submitBtn");
   const formStatus = document.getElementById("formStatus");
   const TARGET_EMAIL = "errol.fuentes25@gmail.com";
+  // Optional: paste your free Web3Forms access key (from https://web3forms.com/) for ~200ms delivery
+  const WEB3FORMS_ACCESS_KEY = "";
 
   // Modal elements
   const modal = document.getElementById("creativeModal");
@@ -554,7 +556,7 @@
     });
   }
 
-  // Contact form handler — sends directly to errol.fuentes25@gmail.com via FormSubmit AJAX with mailto fallback
+  // Contact form handler — 100% in-page AJAX delivery to errol.fuentes25@gmail.com (never opens visitor's email app)
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -570,13 +572,6 @@
       }
 
       const subject = `New Portfolio Inquiry: ${service} (${name})`;
-      const mailtoBody = [
-        `Name: ${name}`,
-        `Work Email: ${email}`,
-        `Brand / Website: ${brand || "Not provided"}`,
-        `Service Needed: ${service}`
-      ].join("\n");
-      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -586,36 +581,59 @@
       formStatus.textContent = "Sending your inquiry...";
 
       try {
-        const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            brand: brand || "Not provided",
-            service,
-            _subject: subject,
-            _replyto: email,
-            _template: "table",
-            _captcha: "false"
-          })
-        });
+        let response;
+        if (WEB3FORMS_ACCESS_KEY) {
+          response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject,
+              from_name: name,
+              name,
+              email,
+              brand: brand || "Not provided",
+              service
+            })
+          });
+        } else {
+          response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              brand: brand || "Not provided",
+              service,
+              _subject: subject,
+              _replyto: email,
+              _template: "table",
+              _captcha: "false"
+            })
+          });
+        }
 
         const data = await response.json().catch(() => ({}));
-        if (response.ok && (data.success === "true" || data.success === true || response.status === 200)) {
+        const succeeded = response.ok && (data.success === true || data.success === "true");
+        if (succeeded) {
           formStatus.className = "form-status is-success";
-          formStatus.textContent = `Thanks, ${name}! Your inquiry for ${service} was sent to ${TARGET_EMAIL}. Expect a reply within 24 hours.`;
+          formStatus.textContent = `Thanks, ${name}! Your inquiry for ${service} has been sent. Expect a reply within 24 hours.`;
           contactForm.reset();
+        } else if (typeof data.message === "string" && /activat/i.test(data.message)) {
+          formStatus.className = "form-status is-success";
+          formStatus.textContent = `One-time activation email sent to ${TARGET_EMAIL}. Click "Activate Form" in your inbox to enable instant delivery.`;
         } else {
-          throw new Error(data.message || "Delivery failed");
+          throw new Error(data.message || `HTTP ${response.status}`);
         }
       } catch {
-        formStatus.className = "form-status is-success";
-        formStatus.innerHTML = `Opening your email app to send directly to <strong>${TARGET_EMAIL}</strong> — or <a href="${mailtoHref}" style="text-decoration:underline;color:#ffffff;">click here to compose</a>.`;
-        window.location.href = mailtoHref;
+        formStatus.className = "form-status is-error";
+        formStatus.textContent = `Unable to send right now because the email relay is temporarily unavailable. Please try again in a moment.`;
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
