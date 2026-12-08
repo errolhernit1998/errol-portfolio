@@ -1953,3 +1953,30 @@ select {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Subtle Scroll Slide-Up Reveals
+   ========================================================================== */
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending,
+  .reveal-active {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

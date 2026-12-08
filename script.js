@@ -260,6 +260,71 @@
     });
   }
 
+  // Subtle slide-up reveal across sections on scroll
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealGroups = [
+      document.querySelectorAll(".hero-kicker, .hero-title, .hero-subtitle, .hero-actions"),
+      document.querySelectorAll("#statsGrid .stat-card"),
+      document.querySelectorAll("#work .section-kicker, #work .section-title, #work .filter-bar"),
+      document.querySelectorAll("#work .creative-card"),
+      document.querySelectorAll("#services .section-kicker, #services .section-title"),
+      document.querySelectorAll("#services .service-card"),
+      document.querySelectorAll("#process .section-kicker, #process .section-title"),
+      document.querySelectorAll("#process .process-card"),
+      document.querySelectorAll("#stack .section-kicker, #stack .section-title"),
+      document.querySelectorAll("#stack .stack-panel"),
+      document.querySelectorAll("#testimonials .section-kicker, #testimonials .section-title"),
+      document.querySelectorAll("#testimonials .testimonial-card"),
+      document.querySelectorAll("#contact .contact-info, #contact .contact-form-card"),
+      document.querySelectorAll(".site-footer .footer-inner")
+    ];
+
+    const revealElement = (el) => {
+      if (!el.classList.contains("reveal-pending")) return;
+      el.classList.add("reveal-active");
+      el.classList.remove("reveal-pending");
+
+      const delayMs = parseInt(el.style.getPropertyValue("--reveal-delay") || "0", 10);
+      setTimeout(() => {
+        el.classList.remove("reveal-active");
+        el.style.removeProperty("--reveal-delay");
+      }, 560 + delayMs);
+    };
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealElement(entry.target);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    revealGroups.forEach((group) => {
+      Array.from(group).forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        // If already scrolled past (e.g., anchor link load), leave immediately visible
+        if (rect.bottom < 0) return;
+
+        const delay = Math.min(idx * 55, 220);
+        el.style.setProperty("--reveal-delay", `${delay}ms`);
+        el.classList.add("reveal-pending");
+
+        if (rect.top < window.innerHeight * 0.92) {
+          // Above the fold on initial load: trigger gentle entrance on next frame
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => revealElement(el));
+          });
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    });
+  }
+
   // Portfolio category filter
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -274,6 +339,10 @@
       creativeCards.forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !match);
+        if (match && card.classList.contains("reveal-pending")) {
+          card.classList.remove("reveal-pending");
+          card.style.removeProperty("--reveal-delay");
+        }
       });
     });
   });
