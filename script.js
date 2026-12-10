@@ -274,7 +274,7 @@
       document.querySelectorAll("#stack .section-kicker, #stack .section-title"),
       document.querySelectorAll("#stack .stack-panel"),
       document.querySelectorAll("#testimonials .section-kicker, #testimonials .section-title"),
-      document.querySelectorAll("#testimonials .testimonial-card"),
+      document.querySelectorAll("#testimonials .testimonials-marquee"),
       document.querySelectorAll("#contact .contact-info, #contact .contact-form-card"),
       document.querySelectorAll(".site-footer .footer-inner")
     ];

@@ -1016,25 +1016,62 @@ select {
 }
 
 /* ==========================================================================
-   Testimonials
+   Testimonials (Infinite Horizontal Marquee Loop)
    ========================================================================== */
 
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+.testimonials-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.testimonials-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation: testimonialsLoop 48s linear infinite;
+}
+
+.testimonials-marquee:hover .testimonials-track,
+.testimonials-marquee:focus-within .testimonials-track {
+  animation-play-state: paused;
+}
+
+.testimonials-group {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+@keyframes testimonialsLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .testimonial-card {
   margin: 0;
+  flex: 0 0 360px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32px;
-  padding: 36px 32px;
+  gap: 28px;
+  padding: 32px 28px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  transition: border-color 180ms var(--ease-out);
+}
+
+.testimonial-card:hover {
+  border-color: var(--border-hover);
 }
 
 .testimonial-quote {
@@ -1566,10 +1603,6 @@ select {
     order: -1;
   }
 
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1850,11 +1883,22 @@ select {
   }
 
   /* Testimonials */
-  .testimonials-grid {
+  .testimonials-marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  }
+
+  .testimonials-track {
+    animation-duration: 38s;
+  }
+
+  .testimonials-group {
     gap: 14px;
+    padding-right: 14px;
   }
 
   .testimonial-card {
+    flex: 0 0 286px;
     padding: 24px 20px;
     gap: 20px;
     border-radius: var(--radius-md);
@@ -1972,6 +2016,20 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .testimonials-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .testimonials-track {
+    animation: none;
+  }
+
+  .testimonials-group-clone {
+    display: none;
+  }
+
   .reveal-pending,
   .reveal-active {
     opacity: 1;
